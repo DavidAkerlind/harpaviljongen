@@ -117,8 +117,9 @@ Bildspelet pausar när det inte syns (annan flik, bortskrollat). Det går även 
 Cloudflare Pages skickar med det här på varje sida:
 
 - `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` (bara HTTPS) och `X-Frame-Options: SAMEORIGIN`, så att andra webbplatser inte kan visa hemsidan i en ram.
-- En **Content-Security-Policy** med bara regler som inte kan påverka besökarna: inga plugins, ingen `<base>` och ingen inramning från andra sidor.
-- En **Content-Security-Policy-Report-Only** som listar vad sidan får ladda: egna filer, API:t, Cloudinary, Google Fonts och Maps, Caspeco (bordsbokningen), Get a Newsletter och Cloudflares besöksstatistik. Den **blockerar ingenting**. Webbläsaren skriver bara `[Report Only]` i konsolen om något annat laddas. Därför slutar bordsbokningen aldrig fungera om Caspeco börjar hämta något från en ny adress. Hur man gör den skarp (så att den faktiskt stoppar främmande kod) står i `docs/SECURITY_GUIDE.md` i API-repot.
+- En **Content-Security-Policy** som listar vad sidan får ladda: egna filer, API:t, Cloudinary, Google Fonts och Maps, Caspeco (bordsbokningen), Get a Newsletter och Cloudflares besöksstatistik. Allt annat **blockeras** av webbläsaren, så kod som någon lyckats smyga in på sidan kan inte köras. Den stoppar också plugins, `<base>`-knep och inramning från andra sidor.
+
+Börjar Caspeco eller Get a Newsletter hämta något från en ny adress blockeras det, och webbläsarens konsol (F12) skriver vilken adress och vilken regel det gäller. Lägg då till adressen i rätt regel (`script-src`, `connect-src`, `frame-src` …) i `public/_headers`. Testa alltid **Boka bord** och nyhetsbrevsrutan efter en ändring.
 
 Ändrar du Get a Newsletter-skriptet i `<head>` i `index.html` ändras dess fingeravtryck (`'sha256-…'` i `script-src`). Räkna ut det nya och byt ut det i `public/_headers`:
 
