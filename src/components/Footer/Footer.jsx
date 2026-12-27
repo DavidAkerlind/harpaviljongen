@@ -1,4 +1,5 @@
 import { FaInstagram, FaFacebook } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import './footer.css';
 import OpeningHours from '../OpeningHours/OpeningHours';
 function Footer() {
@@ -76,6 +77,11 @@ function Footer() {
 
 			<div className="footer__copyright">
 				<p>Copyright © 2026 Harpaviljongen AB</p>
+				<p>
+					<Link className="footer__privacy-link" to="/integritetspolicy">
+						Integritetspolicy och kakor
+					</Link>
+				</p>
 			</div>
 		</footer>
 	);

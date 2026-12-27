@@ -14,6 +14,7 @@ const SingleEventPage = lazy(
 const GalleryPage = lazy(() => import('./pages/GalleryPage/GalleryPage'));
 const WineListPage = lazy(() => import('./pages/WineListPage/WineListPage'));
 const EventsPage = lazy(() => import('./pages/EventsPage/EventsPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage/PrivacyPage'));
 
 // function App() {
 // 	return (
@@ -105,6 +106,14 @@ function App() {
 						element={
 							<Suspense fallback={<LoadingPage />}>
 								<WineListPage />
+							</Suspense>
+						}
+					/>
+					<Route
+						path="/integritetspolicy"
+						element={
+							<Suspense fallback={<LoadingPage />}>
+								<PrivacyPage />
 							</Suspense>
 						}
 					/>

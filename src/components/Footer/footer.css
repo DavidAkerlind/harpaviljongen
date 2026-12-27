@@ -6,7 +6,7 @@
 	min-width: 100vw;
 	margin-top: 5rem;
 	position: relative;
-	padding-bottom: 2rem;
+	padding-bottom: 3.5rem;
 	padding-inline: 3rem;
 	padding-top: 1rem;
 	color: var(--color-bg);
@@ -81,6 +81,9 @@
 
 .footer__copyright {
 	font-style: italic;
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
 	position: absolute;
 	bottom: 0.5rem;
 	left: 50%;
@@ -92,6 +95,12 @@
 	width: 90vw;
 }
 
+.footer .footer__privacy-link {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
 /* Responsiv justering */
 @media (max-width: 768px) {
 	.footer {
@@ -99,7 +108,7 @@
 		align-items: center;
 		text-align: center;
 		width: 100vw;
-		padding-bottom: 3rem;
+		padding-bottom: 4.5rem;
 		padding-inline: 0px;
 	}
 	.footer__list {

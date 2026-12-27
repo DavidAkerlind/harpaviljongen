@@ -11,6 +11,56 @@
 	background-color: var(--color-bg-widget-card);
 }
 
+.map__placeholder {
+	height: 100%;
+	min-height: inherit;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	padding: 1.5rem;
+	text-align: center;
+	border: 1px solid var(--color-borders-events);
+}
+
+.map__address {
+	line-height: 1.6;
+}
+
+/* Same look as the site's other buttons */
+.map__button {
+	padding: 0.5rem 1.2rem;
+	border: 1px solid var(--color-blue-dark);
+	background-color: transparent;
+	color: var(--color-blue-dark);
+	font-family: var(--font-alt);
+	letter-spacing: 0.1ch;
+	font-weight: 500;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: all ease-in-out 0.1s;
+}
+
+.map__button:hover,
+.map__button:focus-visible {
+	background-color: var(--color-blue-dark);
+	color: var(--color-bg);
+}
+
+.map__note {
+	max-width: 32ch;
+	font-size: 0.8rem;
+	line-height: 1.5;
+	opacity: 0.75;
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+}
+
 .map iframe {
 	display: block;
 	border: 0;

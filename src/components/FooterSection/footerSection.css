@@ -46,6 +46,13 @@
 	font-style: italic;
 	font-size: 0.9rem;
 	opacity: 0.5;
+	line-height: 1.8;
+}
+
+.footer-section__privacy-link {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 @media screen and (max-width: 767px) {

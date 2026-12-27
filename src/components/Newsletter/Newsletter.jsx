@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 import { API_URL } from '../../API/apiBase';
 import './newsletter.css';
 
@@ -149,6 +150,12 @@ function Newsletter() {
 					{state.message}
 				</p>
 			)}
+			{/* What the address is used for, next to where it's given (GDPR) */}
+			<p className="newsletter__privacy">
+				Vi använder din e-postadress bara för att skicka nyhetsbrevet. Du kan
+				avsluta när du vill. Läs mer i vår{' '}
+				<Link to="/integritetspolicy">integritetspolicy</Link>.
+			</p>
 		</section>
 	);
 }

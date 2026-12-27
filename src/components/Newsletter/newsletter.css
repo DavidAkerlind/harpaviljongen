@@ -142,6 +142,20 @@
 	}
 }
 
+.newsletter__privacy {
+	max-width: 30rem;
+	margin-top: 1rem;
+	font-size: 0.8rem;
+	line-height: 1.5;
+	opacity: 0.75;
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+}
+
 .newsletter__thanks {
 	width: 100%;
 	max-width: 30rem;

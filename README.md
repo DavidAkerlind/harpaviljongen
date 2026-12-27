@@ -117,9 +117,11 @@ Bildspelet pausar när det inte syns (annan flik, bortskrollat). Det går även 
 Cloudflare Pages skickar med det här på varje sida:
 
 - `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` (bara HTTPS) och `X-Frame-Options: SAMEORIGIN`, så att andra webbplatser inte kan visa hemsidan i en ram.
-- En **Content-Security-Policy** som listar vad sidan får ladda: egna filer, API:t, Cloudinary, Google Fonts och Maps, Caspeco (bordsbokningen), Get a Newsletter och Cloudflares besöksstatistik. Allt annat **blockeras** av webbläsaren, så kod som någon lyckats smyga in på sidan kan inte köras. Den stoppar också plugins, `<base>`-knep och inramning från andra sidor.
+- En **Content-Security-Policy** som listar vad sidan får ladda: egna filer och typsnitt, API:t, Cloudinary, Google-kartan, Caspeco (bordsbokningen), Get a Newsletter och Cloudflares besöksstatistik. Allt annat **blockeras** av webbläsaren, så kod som någon lyckats smyga in på sidan kan inte köras. Den stoppar också plugins, `<base>`-knep och inramning från andra sidor.
 
 Börjar Caspeco eller Get a Newsletter hämta något från en ny adress blockeras det, och webbläsarens konsol (F12) skriver vilken adress och vilken regel det gäller. Lägg då till adressen i rätt regel (`script-src`, `connect-src`, `frame-src` …) i `public/_headers`. Testa alltid **Boka bord** och nyhetsbrevsrutan efter en ändring.
+
+**Integritetspolicyn måste följa med.** Lägger du till en ny extern tjänst, adress eller kaka ska den också in i integritetspolicyn (`src/pages/PrivacyPage/PrivacyPage.jsx`, sidan `/integritetspolicy`): vem som får uppgifterna och, i tabellen `STORAGE`, vad som sparas i webbläsaren. Byt då också datumet `UPDATED` högst upp i filen. Typsnitten ligger på vår egen server (paketet `@fontsource/…`) och kartan hämtas från Google först när besökaren klickar på **Visa karta**, så att Google inte får besökarens IP-adress i onödan. Lägg inte tillbaka Google Fonts eller en karta som laddas av sig själv.
 
 Ändrar du Get a Newsletter-skriptet i `<head>` i `index.html` ändras dess fingeravtryck (`'sha256-…'` i `script-src`). Räkna ut det nya och byt ut det i `public/_headers`:
 

@@ -1,3 +1,5 @@
+// Served from our own site rather than Google Fonts, so Google doesn't get the visitor's IP
+import '@fontsource/petit-formal-script/400.css';
 import './chambreMenu.css';
 import Button from '../Button/Button';
 import FadeIn from '../../components/FadeIn/FadeIn';

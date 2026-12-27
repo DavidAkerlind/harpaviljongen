@@ -1,0 +1,105 @@
+.page-privacy {
+	gap: 2rem;
+	.footer {
+		margin-top: 0;
+	}
+}
+
+/* Long text reads best left-aligned and in a narrow column */
+.privacy {
+	width: 100%;
+	max-width: 720px;
+	text-align: left;
+	line-height: 1.7;
+	font-size: 1rem;
+
+	h2 {
+		font-size: 1.3rem;
+		font-weight: 700;
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		scroll-margin-top: 6rem;
+	}
+
+	p,
+	ul {
+		margin-bottom: 1rem;
+	}
+
+	ul {
+		padding-left: 1.4rem;
+		list-style: disc;
+	}
+
+	li {
+		margin-bottom: 0.35rem;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	code {
+		font-family: inherit;
+		font-size: 0.9em;
+		overflow-wrap: anywhere;
+	}
+}
+
+.privacy__updated {
+	font-style: italic;
+	opacity: 0.8;
+}
+
+.privacy__table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 1.5rem;
+	font-size: 0.9rem;
+
+	th,
+	td {
+		border: 1px solid var(--color-dark-light-green);
+		padding: 0.6rem;
+		vertical-align: top;
+	}
+
+	th {
+		font-weight: 700;
+		text-align: left;
+	}
+}
+
+/* On phones each row becomes a small card with the column names inline */
+@media screen and (max-width: 767px) {
+	/* Pages have no side padding on phones, so long text needs its own */
+	.privacy {
+		padding-inline: 1.25rem;
+	}
+
+	.privacy__table {
+		thead {
+			display: none;
+		}
+
+		tr {
+			display: block;
+			border: 1px solid var(--color-dark-light-green);
+			margin-bottom: 1rem;
+			padding: 0.5rem 0.75rem;
+		}
+
+		td {
+			display: block;
+			border: none;
+			padding: 0.3rem 0;
+		}
+
+		td::before {
+			content: attr(data-label) ': ';
+			font-weight: 700;
+		}
+	}
+}

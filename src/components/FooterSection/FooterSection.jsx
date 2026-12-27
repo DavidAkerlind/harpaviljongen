@@ -1,4 +1,5 @@
 import './footerSection.css';
+import { Link } from 'react-router-dom';
 import OpeningHours from '../OpeningHours/OpeningHours';
 import Contact from '../Contact/Contact';
 import FollowUs from '../FollowUs/FollowUs';
@@ -35,6 +36,10 @@ function FooterSection() {
 
 			<p className="footer-section__copyright">
 				Copyright © 2026 Harpaviljongen AB
+				<br />
+				<Link className="footer-section__privacy-link" to="/integritetspolicy">
+					Integritetspolicy och kakor
+				</Link>
 			</p>
 		</footer>
 	);
